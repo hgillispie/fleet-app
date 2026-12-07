@@ -28,7 +28,7 @@ npm run dev    # app and Converix dev API on http://localhost:5173
 ## Set up in Builder
 
 1. Connect this GitHub repo as a project. Auto Setup reads `package.json`: install `npm install`, dev `npm run dev`, port `5173`.
-2. In Project Settings, Environment Variables, add the values from `.env.development` (`VITE_CONVERIX_API_URL`, `VITE_CONVERIX_API_KEY`, `VITE_CONVERIX_ENV_NAME`). Mark the key as secret.
+2. In Project Settings, Environment Variables, add the values from `.env.development` (`VITE_CONVERIX_API_URL`, `VITE_CONVERIX_API_KEY`, `VITE_CONVERIX_ENV_NAME`).
 3. Builder reads `AGENTS.md` and `.builderrules`. Run design system indexing on `src/design-system/`.
 
 ## Demo material
