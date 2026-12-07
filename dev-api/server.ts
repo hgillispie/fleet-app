@@ -13,7 +13,9 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import * as seed from '../src/sdk/converix/sample-data';
 import type { Deployment } from '../src/sdk/converix/types';
 
-const API_KEY = process.env.CONVERIX_DEV_API_KEY ?? 'converix-dev-key';
+// Accepts the key the project is configured with (Builder project settings set it for both sides),
+// so the app and its dev API can't drift apart.
+const API_KEY = process.env.CONVERIX_DEV_API_KEY || process.env.VITE_CONVERIX_API_KEY || 'converix-dev-key';
 const STEP_MS = 15_000;
 const bootedAt = Date.now();
 
