@@ -20,7 +20,10 @@ export function Shell({ pathname, children }: { pathname: string; children: Reac
       <aside className="gp-sidebar" aria-label="Main navigation">
         <div className="gp-sidebar__product">
           <span className="gp-sidebar__mark">{icons.mark}</span>
-          <span className="gp-sidebar__name">Ground Portal</span>
+          <span className="gp-sidebar__name">
+            <span className="gp-sidebar__org">Panasonic Avionics</span>
+            Ground Portal
+          </span>
         </div>
 
         <div className="gp-sidebar__tenant">
