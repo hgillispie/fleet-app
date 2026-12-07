@@ -1,0 +1,6 @@
+Follow AGENTS.md at the repo root. In short:
+- Data only through hooks from @/sdk/converix, wrapped in <QueryView>. The SDK calls the Converix API at VITE_CONVERIX_API_URL; never fetch directly or hard-code data, URLs or keys.
+- dev-api/ stands in for the Converix dev environment: read it for endpoint shapes, don't edit it.
+- UI only from @/design-system components and --gp-* tokens. Status wording and colors from @/portal/status.
+- Pages: PageHeader, optional SummaryStrip, then Panels with tables. No decorative cards or gradients.
+- Run npm run typecheck before finishing.
