@@ -101,3 +101,15 @@ export const useDeployment = (deploymentId: string) =>
 export const useFlights = () => useQuery<Flight[]>((c, id) => c.listFlights(id));
 /** Open and deferred cabin faults reported by aircraft systems. */
 export const useCabinFaults = () => useQuery<CabinFault[]>((c, id) => c.listCabinFaults(id));
+
+/** Approve or send back a deployment that is awaiting approval. */
+export function useDeploymentReview() {
+  const { client } = useConverix();
+  return useMemo(
+    () => ({
+      approve: (id: string) => client.approveDeployment(id),
+      requestChanges: (id: string, reason: string) => client.requestDeploymentChanges(id, reason),
+    }),
+    [client],
+  );
+}

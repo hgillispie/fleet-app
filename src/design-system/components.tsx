@@ -367,3 +367,40 @@ const toneLabel: Record<Tone, string> = {
   info: 'Info',
   neutral: 'Note',
 };
+
+/* ---------- Text area ---------- */
+
+export function TextArea({ value, onChange, label, placeholder, rows = 3 }: {
+  value: string;
+  onChange: (v: string) => void;
+  label: string;
+  placeholder?: string;
+  rows?: number;
+}) {
+  const id = useId();
+  return (
+    <div className="gp-field">
+      <label className="gp-field-label" htmlFor={id}>
+        {label}
+      </label>
+      <textarea id={id} className="gp-textarea" rows={rows} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+/* ---------- Notice ---------- */
+
+/** A one-line confirmation or warning shown above the content it refers to. */
+export function Notice({ tone = 'info', children, onDismiss }: { tone?: Tone; children: ReactNode; onDismiss?: () => void }) {
+  return (
+    <div className={cx('gp-notice', `gp-notice--${tone}`)} role="status">
+      <span className="gp-status__dot" aria-hidden />
+      <span className="gp-notice__text">{children}</span>
+      {onDismiss && (
+        <button type="button" className="gp-notice__dismiss" onClick={onDismiss}>
+          Dismiss
+        </button>
+      )}
+    </div>
+  );
+}
