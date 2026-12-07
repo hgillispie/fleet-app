@@ -1,59 +1,71 @@
 /*
- * Ground portal design tokens.
- * Stand-in for the token export from the ground-portal Figma library.
+ * Design tokens.
+ * Stand-in for the ground-portal Figma library, themed from Panasonic Avionics' public
+ * web presence (panasonic.aero): black type on white, Panasonic Blue actions, a deep
+ * slate frame, 12px corners. Replace with the real token export in a pilot.
  * Style only with these variables: no raw hex values in components.
  */
 :root {
   /* Surfaces */
-  --gp-canvas: #f4f6f8;
+  --gp-canvas: #f8f8f8;
   --gp-surface: #ffffff;
-  --gp-surface-sunken: #eef1f4;
-  --gp-surface-selected: #e8eef7;
-  --gp-line: #dce1e7;
-  --gp-line-strong: #c3cad3;
+  --gp-surface-sunken: #f1f2f4;
+  --gp-surface-selected: #e6eefb;
+  --gp-line: #e1e3e6;
+  --gp-line-strong: #c9ccd1;
 
   /* Text */
-  --gp-ink: #18212e;
-  --gp-ink-muted: #5a6575;
-  --gp-ink-subtle: #8a94a3;
+  --gp-ink: #000000;
+  --gp-ink-muted: #555555;
+  --gp-ink-subtle: #7a7a7a;
   --gp-ink-inverse: #ffffff;
 
-  /* Action */
-  --gp-primary: #1f4e8c;
-  --gp-primary-hover: #183e70;
-  --gp-primary-soft: #e3ebf6;
-  --gp-focus: #4a7cc4;
+  /* Action: Panasonic Blue */
+  --gp-primary: #0041c0;
+  --gp-primary-hover: #00339a;
+  --gp-primary-soft: #e6eefb;
+  --gp-focus: #1953b4;
+
+  /* Frame: the navigation rail */
+  --gp-frame: #27455c;
+  --gp-frame-raised: #2f5470;
+  --gp-frame-line: rgba(255, 255, 255, 0.12);
+  --gp-frame-ink: #ffffff;
+  --gp-frame-ink-muted: rgba(255, 255, 255, 0.72);
+  --gp-frame-ink-subtle: rgba(255, 255, 255, 0.5);
+  --gp-frame-active: rgba(255, 255, 255, 0.14);
 
   /* Status: text tone / background tint */
-  --gp-ok: #1e7a4c;
-  --gp-ok-soft: #e2f2e9;
-  --gp-warn: #9a5b00;
+  --gp-ok: #2f6b40;
+  --gp-ok-soft: #e6f2e8;
+  --gp-warn: #8a5300;
   --gp-warn-soft: #fbf0dc;
   --gp-critical: #b42318;
-  --gp-critical-soft: #fbe5e3;
-  --gp-info: #1f4e8c;
-  --gp-info-soft: #e3ebf6;
-  --gp-neutral: #4a5565;
-  --gp-neutral-soft: #eceff3;
+  --gp-critical-soft: #fbe6e4;
+  --gp-info: #1953b4;
+  --gp-info-soft: #e6eefb;
+  --gp-neutral: #4a4f57;
+  --gp-neutral-soft: #eef0f2;
 
   /* Fleet strip cell fills */
-  --gp-cell-ok: #2f8f5f;
-  --gp-cell-progress: #5b86c4;
-  --gp-cell-pending: #c9d0d9;
+  --gp-cell-ok: #468254;
+  --gp-cell-progress: #1953b4;
+  --gp-cell-pending: #cfd3d8;
   --gp-cell-warn: #d28a1d;
   --gp-cell-critical: #c8463b;
 
-  /* Type */
-  --gp-font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Type: Figtree stands in for proxima-nova (licensed) */
+  --gp-font: 'Figtree', 'proxima-nova', Arial, sans-serif;
   --gp-text-xs: 12px;
   --gp-text-sm: 13px;
-  --gp-text-md: 14px;
-  --gp-text-lg: 16px;
-  --gp-text-xl: 20px;
-  --gp-text-2xl: 26px;
+  --gp-text-md: 15px;
+  --gp-text-lg: 17px;
+  --gp-text-xl: 22px;
+  --gp-text-2xl: 30px;
   --gp-weight-regular: 400;
   --gp-weight-medium: 500;
   --gp-weight-semibold: 600;
+  --gp-weight-bold: 700;
 
   /* Space (4px grid) */
   --gp-space-1: 4px;
@@ -66,14 +78,14 @@
   --gp-space-10: 40px;
 
   /* Shape */
-  --gp-radius-sm: 4px;
-  --gp-radius-md: 6px;
-  --gp-radius-lg: 8px;
+  --gp-radius-sm: 6px;
+  --gp-radius-md: 10px;
+  --gp-radius-lg: 12px;
 
   /* Layout */
-  --gp-sidebar-width: 240px;
+  --gp-sidebar-width: 248px;
   --gp-content-max: 1240px;
 
-  --gp-shadow-popover: 0 8px 24px rgba(24, 33, 46, 0.14);
+  --gp-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.14);
   --gp-motion: 140ms ease-out;
 }

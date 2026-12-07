@@ -860,3 +860,125 @@ a {
   gap: var(--gp-space-2);
   flex-wrap: wrap;
 }
+
+/* ---------- Panasonic Avionics frame ---------- */
+.gp-page-title {
+  font-weight: var(--gp-weight-bold);
+  letter-spacing: -0.015em;
+}
+
+.gp-panel__title {
+  font-weight: var(--gp-weight-bold);
+}
+
+.gp-summary__value {
+  font-weight: var(--gp-weight-bold);
+  font-size: 24px;
+}
+
+.gp-btn {
+  border-radius: var(--gp-radius-lg);
+  font-weight: var(--gp-weight-semibold);
+  height: 36px;
+  padding: 0 var(--gp-space-5);
+}
+
+.gp-btn--sm {
+  height: 30px;
+  padding: 0 var(--gp-space-3);
+}
+
+.gp-table th {
+  background: var(--gp-surface);
+  font-weight: var(--gp-weight-semibold);
+  color: var(--gp-ink);
+  border-bottom: 2px solid var(--gp-ink);
+}
+
+.gp-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--gp-ink);
+}
+
+.gp-sidebar {
+  background: var(--gp-frame);
+  border-right: 0;
+  color: var(--gp-frame-ink);
+}
+
+.gp-sidebar__product {
+  padding: var(--gp-space-5) var(--gp-space-5) var(--gp-space-4);
+}
+
+.gp-sidebar__mark {
+  display: none;
+}
+
+.gp-sidebar__name {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--gp-text-lg);
+  font-weight: var(--gp-weight-bold);
+  color: var(--gp-frame-ink);
+}
+
+.gp-sidebar__tenant {
+  padding: 0 var(--gp-space-5) var(--gp-space-5);
+  border-bottom: 1px solid var(--gp-frame-line);
+}
+
+.gp-sidebar__tenant .gp-select {
+  width: 100%;
+  background: var(--gp-frame-raised);
+  border-color: var(--gp-frame-line);
+  color: var(--gp-frame-ink);
+  border-radius: var(--gp-radius-md);
+}
+
+.gp-sidebar__tenant .gp-field-label,
+.gp-sidebar__heading {
+  color: var(--gp-frame-ink-subtle);
+}
+
+.gp-sidebar__airline {
+  color: var(--gp-frame-ink);
+}
+
+.gp-sidebar__section {
+  padding: var(--gp-space-4) var(--gp-space-3) 0;
+}
+
+.gp-nav__link {
+  color: var(--gp-frame-ink-muted);
+  border-radius: var(--gp-radius-md);
+}
+
+.gp-nav__link:hover {
+  background: var(--gp-frame-active);
+  color: var(--gp-frame-ink);
+}
+
+.gp-nav__link[aria-current='page'] {
+  background: var(--gp-frame-ink);
+  color: var(--gp-frame);
+}
+
+.gp-sidebar__footer {
+  border-top: 1px solid var(--gp-frame-line);
+  color: var(--gp-frame-ink);
+}
+
+.gp-sidebar__env {
+  color: var(--gp-frame-ink-subtle);
+}
+
+.gp-avatar {
+  background: var(--gp-frame-raised);
+  color: var(--gp-frame-ink);
+}
+
+.gp-sidebar__org {
+  font-size: var(--gp-text-xs);
+  font-weight: var(--gp-weight-medium);
+  color: var(--gp-frame-ink-subtle);
+  letter-spacing: 0.01em;
+}
