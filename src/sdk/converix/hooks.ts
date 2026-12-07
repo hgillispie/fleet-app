@@ -1,6 +1,6 @@
 import { createContext, createElement, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createConverixClient, type ConverixClient } from './client';
-import type { Aircraft, Airline, CabinFault, ContentItem, Deployment, Flight } from './types';
+import type { Aircraft, AircraftLoadPlan, Airline, CabinFault, ContentItem, Deployment, Flight } from './types';
 
 interface ConverixContextValue {
   client: ConverixClient;
@@ -101,3 +101,6 @@ export const useDeployment = (deploymentId: string) =>
 export const useFlights = () => useQuery<Flight[]>((c, id) => c.listFlights(id));
 /** Open and deferred cabin faults reported by aircraft systems. */
 export const useCabinFaults = () => useQuery<CabinFault[]>((c, id) => c.listCabinFaults(id));
+
+/** The content load plan for one aircraft. */
+export const useLoadPlan = (tail: string) => useQuery<AircraftLoadPlan | undefined>((c) => c.getLoadPlan(tail), [tail]);

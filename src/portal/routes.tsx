@@ -8,6 +8,7 @@ import { Fleet } from './pages/Fleet';
 import { Content } from './pages/Content';
 import { Deployments } from './pages/Deployments';
 import { DeploymentDetail } from './pages/DeploymentDetail';
+import { LoadPlans } from './pages/LoadPlans';
 
 export interface CoreRoute {
   path: string;
@@ -22,4 +23,5 @@ export const coreRoutes: CoreRoute[] = [
   { path: '/content', nav: { label: 'Content', icon: icons.content }, render: () => <Content /> },
   { path: '/deployments', nav: { label: 'Deployments', icon: icons.deployments }, render: () => <Deployments /> },
   { path: '/deployments/:id', render: (p) => <DeploymentDetail id={p.id} /> },
+  { path: '/load-plans', nav: { label: 'Load plans', icon: icons.loadPlans }, render: () => <LoadPlans /> },
 ];

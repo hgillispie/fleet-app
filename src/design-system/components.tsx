@@ -367,3 +367,48 @@ const toneLabel: Record<Tone, string> = {
   info: 'Info',
   neutral: 'Note',
 };
+
+/* ---------- Select list ---------- */
+
+export interface SelectListItem {
+  id: string;
+  label: ReactNode;
+  meta?: ReactNode;
+  trailing?: ReactNode;
+}
+
+/** A grouped, single-select list for picking one record (an aircraft, a plan) to show beside it. */
+export function SelectList({ groups, selectedId, onSelect, label }: {
+  groups: Array<{ label: string; items: SelectListItem[] }>;
+  selectedId?: string;
+  onSelect: (id: string) => void;
+  label: string;
+}) {
+  return (
+    <div className="gp-select-list" role="listbox" aria-label={label}>
+      {groups.map((g) => (
+        <div key={g.label} role="group" aria-label={g.label}>
+          <p className="gp-select-list__group">
+            {g.label} <span className="gp-num">{g.items.length}</span>
+          </p>
+          {g.items.map((i) => (
+            <button
+              key={i.id}
+              type="button"
+              role="option"
+              aria-selected={i.id === selectedId}
+              className="gp-select-list__item"
+              onClick={() => onSelect(i.id)}
+            >
+              <span className="gp-select-list__text">
+                <span className="gp-select-list__label">{i.label}</span>
+                {i.meta && <span className="gp-select-list__meta">{i.meta}</span>}
+              </span>
+              {i.trailing}
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}

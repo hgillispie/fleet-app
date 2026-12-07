@@ -42,6 +42,13 @@ export const icons = {
       <path d="M12 7v5l3 2" />
     </Icon>
   ),
+  loadPlans: (
+    <Icon>
+      <rect x="3.5" y="4" width="17" height="6" rx="1.5" />
+      <rect x="3.5" y="14" width="17" height="6" rx="1.5" />
+      <path d="M7 7h.01M7 17h.01M11 7h6M11 17h3" />
+    </Icon>
+  ),
   module: (
     <Icon>
       <path d="M12 3.5 20 8v8l-8 4.5L4 16V8z" />

@@ -9,6 +9,7 @@ import type {
   DeploymentStatus,
   FaultSeverity,
   FlightStatus,
+  LoadItemStatus,
   SyncStatus,
 } from '@/sdk/converix';
 
@@ -73,4 +74,20 @@ export const syncCellLabels: Partial<Record<FleetCellState, string>> = {
   progress: 'Syncing',
   warn: 'Behind',
   critical: 'Offline',
+};
+
+export const loadItemStatus: StatusMap<LoadItemStatus> = {
+  loaded: { label: 'Loaded', tone: 'ok' },
+  transferring: { label: 'Transferring', tone: 'info' },
+  queued: { label: 'Queued', tone: 'neutral' },
+  checksum_mismatch: { label: 'Checksum mismatch', tone: 'critical' },
+  missing_source: { label: 'Missing source file', tone: 'critical' },
+};
+
+export const targetState: StatusMap<AircraftDeploymentState> = {
+  complete: { label: 'Complete', tone: 'ok' },
+  in_progress: { label: 'Loading', tone: 'info' },
+  pending: { label: 'Waiting', tone: 'neutral' },
+  behind: { label: 'Behind', tone: 'warn' },
+  failed: { label: 'Errors', tone: 'critical' },
 };

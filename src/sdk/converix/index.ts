@@ -18,5 +18,6 @@ export {
   useDeployment,
   useFlights,
   useCabinFaults,
+  useLoadPlan,
   type Query,
 } from './hooks';

@@ -1,5 +1,5 @@
 import * as sample from './sample-data';
-import type { Aircraft, Airline, CabinFault, ContentItem, ConverixConfig, Deployment, Flight } from './types';
+import type { Aircraft, AircraftLoadPlan, Airline, CabinFault, ContentItem, ConverixConfig, Deployment, Flight } from './types';
 
 export class ConverixError extends Error {
   constructor(message: string, public status?: number) {
@@ -17,6 +17,8 @@ export interface ConverixClient {
   getDeployment(id: string): Promise<Deployment | undefined>;
   listFlights(airlineId: string): Promise<Flight[]>;
   listCabinFaults(airlineId: string): Promise<CabinFault[]>;
+  /** The content load plan for one aircraft: files, sizes and transfer status. */
+  getLoadPlan(tail: string): Promise<AircraftLoadPlan | undefined>;
 }
 
 export function configFromEnv(): ConverixConfig {
@@ -41,6 +43,7 @@ function sampleClient(): ConverixClient {
     getDeployment: (id) => respond(sample.deployments.find((d) => d.id === id)),
     listFlights: (airlineId) => respond(sample.flights.filter((f) => f.airlineId === airlineId)),
     listCabinFaults: (airlineId) => respond(sample.cabinFaults.filter((f) => f.airlineId === airlineId)),
+    getLoadPlan: (tail) => respond(sample.loadPlanFor(tail)),
   };
 }
 
@@ -59,5 +62,7 @@ function httpClient({ baseUrl, apiKey }: ConverixConfig): ConverixClient {
     getDeployment: (id) => get(`/deployments/${encodeURIComponent(id)}`),
     listFlights: (id) => get(`/flights${q(id)}`),
     listCabinFaults: (id) => get(`/cabin-faults${q(id)}`),
+    // TODO(converix-api): GET /aircraft/:tail/load-plan (replaces Content Load Manager's plan view)
+    getLoadPlan: (tail) => get(`/aircraft/${encodeURIComponent(tail)}/load-plan`),
   };
 }
